@@ -288,10 +288,12 @@
 
         let out = `🌱 <b>Image URL:</b> ${data.imageUrl}\n\n`;
         out += `<b>🎧 Transcription:</b>\n${data.transcription}\n\n`;
-        out += `<b>🧠 Model Output:</b>\n${data.rawModelOutput}\n\n`;
-        if (data.structuredOutput) {
-          out += `<b>📋 Structured Data:</b>\n` + JSON.stringify(data.structuredOutput, null, 2);
-        }
+        out += `<b>🧠 Diagnosis:</b>\n${data.rawModelOutput['diagnosis']}\n\n`;
+        out += `<b>💡 Immediate Steps:</b>\n${data.rawModelOutput['immediate_steps']}\n`;
+        out += `<b>💡 Materials:</b>\n${data.rawModelOutput['materials']}\n`;
+        out += `<b>💡 Follow Up:</b>\n${data.rawModelOutput['followup']}\n`;
+        out += `<b>💡 Safety:</b>\n${data.rawModelOutput['safety']}\n`;
+        out += `<b>💡 Notes:</b>\n${data.rawModelOutput['notes']}\n`;
         responseDiv.style.display = "block";
         responseDiv.innerHTML = out.replace(/\n/g, "<br>");
       } catch (err) {
